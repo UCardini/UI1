@@ -1,0 +1,135 @@
+:root {
+  /* colors */
+  --ink: #2b2d2a;
+  --paper: #fbfaf6;
+  --muted: #6e7369;
+  --green: #4a6b4f;
+  --sage: #dde6d5;
+  --clay: #c98b5a;
+  --line: rgba(43, 45, 42, 0.13);
+
+  /* type scale: one font, five sizes */
+  --sm: 13px;
+  --base: 16px;
+  --md: 19px;
+  --lg: 28px;
+  --xl: 42px;
+
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: var(--base);
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }
+#app { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; width: 100%; }
+section[id] { scroll-margin-top: 40px; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+h1, h2, h3 { line-height: 1.2; }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 80px; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+
+.box { background: #fff; border: 1px solid var(--line); }
+.label { font-size: var(--sm); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.muted { color: var(--muted); }
+.green { color: var(--green); }
+
+.btn {
+  display: inline-block;
+  padding: 6px 16px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+.btn.dark { background: var(--ink); color: var(--paper); }
+
+h1 { font-size: var(--xl); letter-spacing: -0.5px; }
+h2 { font-size: var(--lg); margin-bottom: 12px; }
+.lead { margin-bottom: 24px; }
+
+/* the single-column layout used by Hotlines and Find help */
+.page { max-width: 720px; padding: 48px 0 80px; }
+.page > h1 { margin-bottom: 8px; }
+.page .lead { font-size: var(--md); }
+
+/* ---- markdown content (guide sections and the Resources page) ---- */
+.md p { margin-bottom: 24px; }
+.md h3 { font-size: var(--base); color: var(--green); margin-bottom: 8px; }
+
+/* bullet lists */
+.md ul { padding-left: 20px; margin-bottom: 28px; }
+.md ul li { padding: 3px 0; }
+.md ul li::marker { color: var(--green); }
+
+/* numbered lists: white box with numbered circles */
+.md ol {
+  list-style: none;
+  counter-reset: step;
+  padding: 8px 20px;
+  margin-bottom: 28px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.md ol li {
+  counter-increment: step;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.md ol li:last-child { border-bottom: none; }
+.md ol li::before {
+  content: counter(step);
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--green);
+  font-size: var(--sm);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* > quote = tip box */
+.md blockquote {
+  margin: 0 0 20px;
+  background: var(--sage);
+  border-left: 4px solid var(--green);
+  padding: 18px 20px;
+}
+.md blockquote p { margin: 0; }
+.md blockquote strong:first-child {
+  display: block;
+  color: var(--green);
+  font-size: var(--sm);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+/* "Where to get help" box */
+.md .help { background: #fff; border: 1px solid var(--line); padding: 20px 22px; }
+.md .help .label { margin-bottom: 10px; }
+.md .help ul { list-style: none; padding: 0; margin: 0; }
+.md .help li { padding: 0 0 12px; font-size: var(--sm); color: var(--muted); }
+.md .help li:last-child { padding-bottom: 0; }
+.md .help a { display: block; color: var(--green); font-weight: 700; font-size: var(--base); }
+
+.md a { color: var(--green); font-weight: 700; }
+.md h2 { margin-top: 12px; }
+
+@media print {
+  .crisis, header, footer, .no-print { display: none; }
+}
